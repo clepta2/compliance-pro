@@ -23,6 +23,6 @@ assert(sanc.sancionado === true && sanc.ocorrencias.length === 2, 'Detecta empre
 
 const resHttp = await worker.fetch(new Request('https://api.test/api/compliance/11122233396'));
 assert(resHttp.status === 200, 'Worker responde HTTP 200 na rota /api/compliance/:doc');
-assert(resHttp.headers.get('X-Ponte-Version') === '3.0.0', 'Worker emite cabeçalho X-Ponte-Version');
+assert(resHttp.headers.get('X-API-Version') === '1.0.0', 'Worker emite cabeçalho X-API-Version sem marca ponte');
 
 console.log(`\n🎉 Todos os ${pass} testes do Compliance Pro passaram com 100% de sucesso!`);

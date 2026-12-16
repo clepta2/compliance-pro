@@ -16,7 +16,7 @@ const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'X-Ponte-Version': '3.0.0'
+  'X-API-Version': '1.0.0'
 };
 
 const ipBuckets = new Map();
@@ -43,6 +43,9 @@ function jsonResponse(data, status = 200, extra = {}) {
 
 export default {
   async fetch(request) {
+    if (!['GET', 'HEAD', 'POST', 'OPTIONS'].includes(request.method)) {
+      return new Response(JSON.stringify({ ok: false, error: 'METODO_NAO_PERMITIDO', mensagem: 'API somente leitura: metodo nao permitido.' }), { status: 405, headers: { 'Content-Type': 'application/json; charset=utf-8', Allow: 'GET, HEAD, POST, OPTIONS', 'Access-Control-Allow-Origin': '*' } });
+    }
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: SECURITY_HEADERS });
     }
